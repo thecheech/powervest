@@ -25,6 +25,12 @@ You know him. Quarter-zip under the vest. Has shipped a dozen products and sat t
 
 He looks at your gorgeous landing page, the one with the parallax hero and the dark-mode toggle, and asks one question: **"How does someone give you their email?"**
 
+<p align="center">
+  <img src="assets/jared-power-vest.jpg" width="520" alt="Jared from Silicon Valley in the power vest">
+  <br>
+  <sub><em>Jared. The original powervest. (Silicon Valley, HBO)</em></sub>
+</p>
+
 Powervest puts him inside your AI agent.
 
 ## Before / after
