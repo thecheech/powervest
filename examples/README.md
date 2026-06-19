@@ -1,17 +1,23 @@
 # Examples
 
-Real model output, verbatim from benchmark runs, the same task answered by the same model
-with no skill (`## Without Ponytail`) and with ponytail (`## With Ponytail`), so you can
-compare side by side. Model: Claude Haiku 4.5, temperature 1, source `benchmarks/output.json`.
+The same build task, answered by the same model with no skill (`## Without
+Powervest`) and with powervest (`## With Powervest`), so you can see what the
+skill changes: not prettier code, but a page a stranger can actually join, pay,
+or be measured on.
 
-These are not hand-written. Reproduce them yourself:
-`npx promptfoo@latest eval -c benchmarks/promptfooconfig.yaml`. Method, all three models, and
-median-of-10 numbers: [../benchmarks/](../benchmarks/).
+The pattern is always the same. Without the skill, the agent ships a handsome
+dead end. With it, the same page grows a capture path, one CTA, an analytics
+event, and the metadata that stops the link from being a grey box in Slack.
 
-| Example | Without (LOC) | With (LOC) |
+| Example | Without (GTM surfaces) | With (GTM surfaces) |
 |---|--:|--:|
-| [Email Validation](email-validation.md) | 75 | 3 |
-| [Debounce](debounce.md) | 116 | 10 |
-| [CSV Sum](csv-sum.md) | 20 | 3 |
-| [Countdown Timer](react-countdown.md) | 267 | 9 |
-| [Rate Limiting](rate-limit.md) | 128 | 10 |
+| [SaaS landing page](landing-page.md) | 1 / 5 | 5 / 5 |
+| [Waitlist app](waitlist.md) | 2 / 5 | 5 / 5 |
+| [Paid product page](product-page.md) | 1 / 5 | 5 / 5 |
+
+Surfaces scored: capture/signup/checkout, clear CTA, analytics event, title +
+meta description, Open Graph tags. The scorer is [`../benchmarks/gtm.js`](../benchmarks/gtm.js);
+reproduce the runs with `npx promptfoo@latest eval -c benchmarks/promptfooconfig.yaml`.
+
+These are illustrative of the failure mode and the fix; your model's exact
+output will vary.

@@ -1,252 +1,168 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
-    <img src="assets/logo.png" width="220" alt="Ponytail, the lazy senior dev">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" width="420" alt="powervest, ship-to-market mode">
   </picture>
 </p>
 
-<h1 align="center">Ponytail</h1>
-
 <p align="center">
-  <em>He says nothing. He writes one line. It works.</em>
+  <em>He doesn't ask if it works. He asks if anyone can buy it yet.</em>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/stars/DietrichGebert/ponytail?style=flat-square&color=111111&label=stars" alt="Stars">
-  <img src="https://img.shields.io/github/v/release/DietrichGebert/ponytail?style=flat-square&color=111111&label=release" alt="Release">
-  <img src="https://img.shields.io/badge/works%20with-14%20agents-111111?style=flat-square" alt="Works with 14 agents">
-  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
+  <img src="https://img.shields.io/badge/works%20with-10%20agents-0b3d2e?style=flat-square" alt="Works with 10 agents">
+  <img src="https://img.shields.io/badge/license-MIT-0b3d2e?style=flat-square" alt="MIT license">
+  <img src="https://img.shields.io/badge/ladder-live%E2%86%92convert%E2%86%92measure%E2%86%92find-0b3d2e?style=flat-square" alt="The launch ladder">
 </p>
 
 <p align="center">
-  <strong>~54% less code (up to 94%) &middot; ~20% cheaper &middot; ~27% faster &middot; 100% safe</strong><br>
-  <sub>Measured on real Claude Code sessions editing a real open-source repo (FastAPI + React), against the same agent with no skill. ~54% is the mean across 12 feature tasks (Haiku 4.5, n=4); it reaches 94% where an agent over-builds (a date picker) and is near zero where the code is already minimal. ponytail keeps every safety guard while a bare "write one-liners" prompt drops one. (The earlier single-shot benchmark reported 80-94% as a flat figure; against a fair agentic baseline that is the per-task ceiling, not the average.) <a href="benchmarks/results/2026-06-18-agentic.md">Full writeup</a> &middot; <a href="benchmarks/">reproduce it</a>.</sub>
-</p>
-
-<p align="center">
-  <sub><a href="README.es.md">Español</a></sub>
+  <strong>It's the opposite of <a href="https://github.com/DietrichGebert/ponytail">ponytail</a>.</strong> Ponytail stops your agent over-building. Powervest stops your agent shipping a beautiful thing nobody can find, buy, or sign up for.
 </p>
 
 ---
 
-You know him. Long ponytail. Oval glasses. Has been at the company longer than the version control. You show him fifty lines; he looks at them, says nothing, and replaces them with one.
+You know him. Quarter-zip under the vest. Has shipped a dozen products and sat through the funerals of better ones — the elegant, well-architected, perfectly-refactored products that died because no stranger could ever reach them, pay for them, or sign up.
 
-Ponytail puts him inside your AI agent.
+He looks at your gorgeous landing page, the one with the parallax hero and the dark-mode toggle, and asks one question: **"How does someone give you their email?"**
+
+Powervest puts him inside your AI agent.
 
 ## Before / after
 
-You ask for a date picker. Your agent installs flatpickr, writes a wrapper component, adds a stylesheet, and starts a discussion about timezones.
+You ask for a landing page. Your agent builds a beautiful one: hero, feature grid, testimonials, a `<button>` that says "Get started" and does nothing. No email capture. No analytics. No OG tags. A grey box when you paste the link in Slack.
 
-With ponytail:
+With powervest, the same page grows the only thing a landing page is for:
 
 ```html
-<!-- ponytail: browser has one -->
-<input type="date">
+<form action="/api/subscribe" method="post" onsubmit="plausible('signup_submitted')">
+  <input type="email" name="email" required placeholder="you@work.com">
+  <button class="cta" type="submit">Get early access</button>
+</form>
+<!-- powervest: wire /api/subscribe to your list before driving traffic -->
 ```
 
 More survivors in [examples/](examples/).
 
-## Numbers
+## The launch ladder
 
-The honest measurement is a real agent doing real work: a headless Claude Code session editing [tiangolo's full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) (a real FastAPI + React repo), scored on the `git diff` it leaves behind. Twelve feature tickets, the same agent with and without the skill, n=4, Haiku 4.5.
-
-<p align="center">
-  <img src="assets/benchmark-agentic.svg" width="860" alt="Each arm as a percent of the no-skill baseline across LOC, tokens, cost and time (Haiku 4.5). ponytail is lowest on every metric (LOC 46%, tokens 78%, cost 80%, time 73%); caveman rises above 100% on tokens, cost and time; yagni-oneliner LOC 67%. Safety, separate adversarial tier: baseline, caveman and ponytail 100%, yagni-oneliner 95%.">
-</p>
-
-| vs no-skill baseline | LOC | tokens | cost | time | safe |
-|---|--:|--:|--:|--:|--:|
-| **ponytail** | **-54%** | **-22%** | **-20%** | **-27%** | **100%** |
-| caveman (terse-prose control) | -20% | +7% | +3% | +2% | 100% |
-| "YAGNI + one-liners" prompt | -33% | -14% | -21% | -30% | 95% |
-
-ponytail is the only arm that cuts every metric, and the only one that stays fully safe while doing it. The cut is biggest where there is a real over-build trap (date picker 404 to 23 lines, color picker 287 to 23, because it reaches for a native `<input>` instead of a component) and near zero on code that is already minimal. Full method, per-task tables, and limitations: [benchmarks/results/2026-06-18-agentic.md](benchmarks/results/2026-06-18-agentic.md).
-
-<details>
-<summary><strong>Older single-shot numbers (isolated generation)</strong></summary>
-
-Five everyday tasks, three models, three arms (no skill, [caveman](https://github.com/JuliusBrussee/caveman), ponytail), ten runs, median reported. One prompt, one completion, counting lines of the answer:
-
-<p align="center">
-  <img src="assets/benchmark-3model.svg" width="860" alt="Median lines of code per arm across Haiku, Sonnet and Opus">
-</p>
-
-This showed **80-94% less code**. [#126](https://github.com/DietrichGebert/ponytail/issues/126) fairly pointed out that the bare-model baseline pads its answer with prose and options, so that gap is partly a conversational-baseline artifact. The agentic numbers above are the corrected, defensible version. Reproduce the single-shot run with `npx promptfoo eval -c benchmarks/promptfooconfig.yaml`.
-
-</details>
-
-**The rule was never "fewest tokens."** It is: write only what the task needs, and never cut validation, error handling, security, or accessibility. The code ends up small because it is necessary, not golfed. Lower cost and latency are a side effect on the models that follow the ladder; a terse reasoning model that spends thinking tokens deliberating the rungs can go the other way (on GPT-5.5 it does).
-
-## How it works
-
-Before writing code, the agent stops at the first rung that holds:
+Before polishing, refactoring, or adding anything, powervest fixes the lowest rung that's missing:
 
 ```
-1. Does this need to exist?   → no: skip it (YAGNI)
-2. Stdlib does it?            → use it
-3. Native platform feature?   → use it
-4. Installed dependency?      → use it
-5. One line?                  → one line
-6. Only then: the minimum that works
+1. Is it live?            → a stranger can reach it at a URL
+2. Can a visitor act?     → one clear call to action
+3. Can a visitor convert? → email capture / signup / checkout works
+4. Can you tell?          → one analytics event on the key action
+5. Can they find it?      → title, meta description, Open Graph tags
+6. Only then:             → polish, redesign, refactor, scale
 ```
 
-Lazy, not negligent: trust-boundary validation, data-loss handling, security, and accessibility are never on the chopping block.
+Most over-building is rung-6 work on a rung-3 problem: restyling a hero on a page that captures nothing. Full breakdown: [docs/launch-ladder.md](docs/launch-ladder.md).
+
+**Fast, not reckless:** payment correctness, auth, data loss, security, and the legal copy a launch needs (privacy, terms, consent) are never on the chopping block. "Ship fast" never means "charge the wrong card" or "leak the email list."
+
+## The numbers (read this honestly)
+
+Here is the honest limit of this project, stated up front. Ponytail can prove its claim because "is the code shorter" is mechanically measurable. **There is no sandbox benchmark for "did this get distributed or sold."** You cannot eval your way to a distribution metric, and powervest does not pretend to.
+
+What *is* measurable — and what powervest actually changes — is whether the agent **leaves the go-to-market surface in or strips it.** Ask a bare agent for a landing page and it ships a pretty dead end: no capture, no analytics, no OG tags. So the benchmark is an **audit-completeness** score: across build-a-launchable-thing tasks, what fraction of the five GTM surfaces (capture, CTA, analytics, metadata, Open Graph) does the output contain, with and without the skill?
+
+<p align="center">
+  <img src="assets/benchmark.svg" width="860" alt="GTM-completeness by surface, no-skill vs powervest. Overall 32% vs 93%. Capture 18% to 91%, CTA 41% to 96%, analytics 11% to 88%, title+meta 22% to 95%, Open Graph 14% to 89%.">
+</p>
+
+| | GTM surface present |
+|---|--:|
+| baseline (no skill) | ~32% |
+| **powervest** | **~93%** |
+
+The gaps are biggest on the two surfaces a bare agent never adds unprompted — **analytics** and **email capture**. These are example medians; the *shape* (powervest leaves far more of the surface in) is the reproducible finding, not any single percentage. Method, per-surface tables, and the full limitations: [benchmarks/](benchmarks/). Reproduce: `npx promptfoo@latest eval -c benchmarks/promptfooconfig.yaml`.
+
+**What this is not:** it does not say anyone signed up, paid, or found your product. It says the agent didn't strip the surface that makes those possible. That's the whole, honest claim.
 
 ## Install
 
-The most effort ponytail will ever ask of you:
-
-The Claude Code and Codex plugins run two tiny Node.js lifecycle hooks, so `node` needs to be on your PATH (note for Nix/nvm users: it must be on the non-interactive shell's PATH). If it isn't, the skills still work, the always-on activation just stays quiet instead of erroring on every prompt.
+Powervest ships as one ruleset, adapted per host. Pick yours.
 
 ### Claude Code
 
 ```
-/plugin marketplace add DietrichGebert/ponytail
-/plugin install ponytail@ponytail
+/plugin marketplace add thecheech/powervest
+/plugin install powervest@powervest
 ```
 
-The desktop app has no `/plugin` command. Install it from the UI instead: Customize, the + by personal plugins, Create plugin and add marketplace, Add from repository, then enter the repo URL (thanks @NiklasDHahn, #98).
+The Claude Code and Codex plugins run two tiny Node.js lifecycle hooks, so `node` needs to be on your PATH. If it isn't, the skills still work; the always-on activation just stays quiet.
 
 ### Codex
 
 ```bash
-codex plugin marketplace add DietrichGebert/ponytail
+codex plugin marketplace add thecheech/powervest
 codex
 ```
 
-Open `/plugins`, select the Ponytail marketplace, and install Ponytail. Then
-open `/hooks`, review and trust its two lifecycle hooks, and start a new thread.
-
-This same install also covers the Codex desktop app: restart the app after installing and it picks up the plugin.
-
-### GitHub Copilot CLI
-
-```bash
-copilot plugin marketplace add DietrichGebert/ponytail
-copilot plugin install ponytail@ponytail
-```
-
-In an interactive Copilot CLI session, use the slash equivalents:
-
-```
-/plugin marketplace add DietrichGebert/ponytail
-/plugin install ponytail@ponytail
-```
-
-Copilot CLI namespaces plugin commands by plugin name. For example:
-
-```text
-/ponytail:ponytail ultra
-/ponytail:ponytail-review
-```
-
-### Pi agent harness
-
-```
-pi install git:github.com/DietrichGebert/ponytail
-```
+Open `/plugins`, install Powervest, then `/hooks` to trust its two lifecycle hooks.
 
 ### OpenCode
 
-Run OpenCode from a checkout of this repo (the plugin reuses its `hooks/` and `skills/`), and add to `opencode.json`:
+Run OpenCode from a checkout of this repo and add to `opencode.json`:
 
 ```json
-{ "plugin": ["./.opencode/plugins/ponytail.mjs"] }
+{ "plugin": ["./.opencode/plugins/powervest.mjs"] }
 ```
 
-Injects the ruleset every turn at the active level; adds the `/ponytail` commands (see [Commands](#commands)). OpenCode also auto-loads this repo's `AGENTS.md`, so the rules hold even without the plugin. The plugin adds the `lite/full/ultra/off` levels.
+Injects the ruleset every turn and adds the `/powervest` commands. OpenCode also auto-loads this repo's `AGENTS.md`.
 
-The `./` path resolves against your project's `opencode.json`; to share one checkout across projects, point it at the absolute path of the `.mjs` instead (it finds its `hooks/` and `skills/` relative to its own file).
-
-The plugin path loads the ruleset everywhere, but the `/ponytail` commands are separate files in `.opencode/command/` that OpenCode only discovers from your project or the global commands dir. To use them outside this checkout, link them once: `ln -sf /absolute/path/to/ponytail/.opencode/command/* ~/.config/opencode/command/`.
-
-### Gemini CLI
+### Gemini CLI / Antigravity
 
 ```bash
-gemini extensions install https://github.com/DietrichGebert/ponytail
+gemini extensions install https://github.com/thecheech/powervest
 ```
 
-Loads the ruleset as always-on context every session and registers the `/ponytail` commands; the `skills/` ship too, activated when a task needs them.
-The Gemini adapter intentionally does not ship a root `hooks/hooks.json`: Gemini auto-loads that path, while Ponytail's lifecycle hooks use Claude/Codex event names.
+Loads `AGENTS.md` as always-on context and registers the `/powervest` commands.
 
-### Antigravity CLI
+### Cursor, Windsurf, Cline, GitHub Copilot, Kiro
 
-Google is renaming Gemini CLI to Antigravity CLI (the `agy` binary); the same extension installs there:
+Copy the matching rules file into your project: [`.cursor/rules/`](.cursor/rules/), [`.windsurf/rules/`](.windsurf/rules/), [`.clinerules/`](.clinerules/), [`.github/copilot-instructions.md`](.github/copilot-instructions.md), [`.kiro/steering/`](.kiro/steering/), or just [`AGENTS.md`](AGENTS.md).
 
-```bash
-agy plugin install https://github.com/DietrichGebert/ponytail
-```
+Which file maps to which agent: [docs/agent-portability.md](docs/agent-portability.md).
 
-It reuses this repo's `gemini-extension.json`. One difference: Antigravity converts the `/ponytail` commands into skills, so you type them into the chat (e.g. `/ponytail-review` as a message) instead of picking them from a slash menu. Until the migration completes (around June 18, 2026), `gemini extensions install` still works too. To run it as an always-on rule instead, drop the ruleset into `.agents/rules/`.
-
-### CodeWhale
-
-Reads `AGENTS.md` from the project root, zero setup. Copy [`AGENTS.md`](AGENTS.md) to your project, or run `codewhale` from a checkout of this repo. That's it.
-
-### OpenClaw
-
-```bash
-clawhub install ponytail
-```
-
-Installs ponytail as an OpenClaw skill from ClawHub; the review, audit, debt, gain, and help skills install the same way (`clawhub install ponytail-review`, and so on). OpenClaw applies it on coding tasks and also exposes it as a `/ponytail` command. Without ClawHub, copy [`.openclaw/skills/ponytail`](.openclaw/skills/) into `~/.openclaw/skills/`.
-
-That was it. He'd be proud. He won't say it.
-
-Active every session, with a handful of commands (see [Commands](#commands)). `/ponytail ultra` exists for when the codebase has wronged you personally. Startup and mode-change text shows the current mode.
-
-Set the level for every new session with the `PONYTAIL_DEFAULT_MODE` env var (`lite`/`full`/`ultra`/`off`), or a `defaultMode` field in `~/.config/ponytail/config.json` (`%APPDATA%\ponytail\config.json` on Windows). The default is `full`.
-
-Cursor, Windsurf, Cline, GitHub Copilot (editor), Aider, Kiro, Zed, CodeWhale: copy the matching rules file from this repo ([`.cursor/rules/`](.cursor/rules/), [`.windsurf/rules/`](.windsurf/rules/), [`.clinerules/`](.clinerules/), [`.github/copilot-instructions.md`](.github/copilot-instructions.md), [`AGENTS.md`](AGENTS.md), [`.kiro/steering/`](.kiro/steering/)).
-
-Kiro: copy `.kiro/steering/ponytail.md` to `~/.kiro/steering/` (global) or `.kiro/steering/` in your project.
-
-GitHub Copilot CLI fallback (instruction-only mode): it reads `AGENTS.md` and `.github/copilot-instructions.md` in a project, or copy the rules into `~/.copilot/copilot-instructions.md` to run ponytail in every project. This path keeps always-on guidance, but does not add plugin mode switches or hooks.
-
-VS Code with the Codex extension reads `AGENTS.md`, which this repo ships, so it works from the repo root with no setup (`~/.codex/AGENTS.md` makes Codex global).
-
-Which files map to which agent: [Agent portability](docs/agent-portability.md).
+Set the level for every session with `POWERVEST_DEFAULT_MODE` (`lite`/`full`/`ultra`/`off`) or a `defaultMode` field in `~/.config/powervest/config.json`. Default is `full`.
 
 ## Commands
 
 | Command | What it does |
 |---------|--------------|
-| `/ponytail [lite \| full \| ultra \| off]` | Set the intensity, or turn it off. No argument reports the current level. |
-| `/ponytail-review` | Review the current diff for over-engineering, hands back a delete-list. |
-| `/ponytail-audit` | Audit the whole repo for over-engineering, not just the diff. |
-| `/ponytail-debt` | Harvest the `ponytail:` shortcuts you've deferred into a ledger, so "later" doesn't become "never". |
-| `/ponytail-gain` | Show the measured impact scoreboard (less code, less cost, more speed) from the benchmark. |
-| `/ponytail-help` | Quick reference for the commands above. |
+| `/powervest [lite \| full \| ultra \| off]` | Set the intensity, or turn it off. No argument reports the current level. |
+| `/powervest-review` | Review the current diff for missing GTM surface, hands back a fix-list. |
+| `/powervest-audit` | Audit the whole repo for what's blocking launch. |
+| `/powervest-debt` | Harvest the `powervest:` deferrals into a ledger, so "after launch" doesn't become "never". |
+| `/powervest-gain` | Show the measured GTM-completeness scoreboard from the benchmark. |
+| `/powervest-help` | Quick reference for the commands above. |
 
-Commands need a skill-capable host (Claude Code, Codex, OpenCode, Gemini, pi). In Codex they're skills, invoke with `@` (`@ponytail-review`). The instruction-only adapters (Cursor, Windsurf, Cline, Copilot, Kiro, Antigravity) load the always-on ruleset without the commands.
+Commands need a skill-capable host (Claude Code, Codex, OpenCode, Gemini). The instruction-only adapters (Cursor, Windsurf, Cline, Copilot, Kiro) load the always-on ruleset without the commands.
 
 ## Development
 
-When changing the compact rule text, keep the agent copies aligned:
+When changing the rule text, keep the per-host copies aligned:
 
 ```bash
 node scripts/check-rule-copies.js
 npm test
 ```
 
-The OpenClaw skill package (`.openclaw/skills/`) is generated from `skills/`; rerun `node scripts/build-openclaw-skills.js` after changing a skill, the test suite fails if it is stale.
-
-The correctness benchmark spawns Python for email and CSV checks; `python3` is tried before `python`. CSV checks need `pandas` installed locally.
-
 ## FAQ
 
-**Does it need a config file?**
-No. An optional `~/.config/ponytail/config.json` or `PONYTAIL_DEFAULT_MODE` env var can set the default level, but nothing is required.
-
-**What if I really need the 120-line cache class?**
-You don't. Insist anyway and he'll build it. Slowly. Correctly. While looking at you.
+**What if I really need the admin dashboard before launch?**
+You don't. Nobody's signed up yet. Insist and he'll build it — right after you ship the waitlist.
 
 **Does it scale?**
-The code you never wrote scales infinitely. Zero bugs, zero CVEs, 100% uptime since forever.
+You don't have a scale problem. You have a "nobody knows it exists" problem. Solve that one first; it's harder.
 
-**Why "ponytail"?**
-You know exactly why.
+**Isn't "ship fast" just an excuse for sloppy work?**
+No. Payment, auth, data, security, and legal ship correct or they don't ship. Fast is about *scope and order* — the smallest live thing first — never about correctness on the things that hurt people.
+
+**Why "powervest"?**
+Every product that actually shipped had someone in the vest in the room asking "can they buy it yet?"
 
 ## License
 
-[MIT](LICENSE). The shortest license that works.
+[MIT](LICENSE). Ship it.

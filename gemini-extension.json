@@ -1,6 +1,6 @@
 {
-  "name": "ponytail",
-  "version": "4.7.0",
-  "description": "Lazy senior dev mode. Forces the simplest, shortest solution that actually works: YAGNI, stdlib first, no unrequested abstractions.",
+  "name": "powervest",
+  "version": "0.1.0",
+  "description": "Ship-to-market mode. Forces the launch ladder: live, then convertible, then measured, then found, before any polish.",
   "contextFileName": "AGENTS.md"
 }

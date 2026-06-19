@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="392" viewBox="0 0 860 392" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="Go-to-market completeness: powervest leaves far more of the GTM surface in than a no-skill agent across all five surfaces.">
+  <rect width="860" height="392" fill="#ffffff"/>
+  <text x="20" y="34" font-size="18" font-weight="800" fill="#11241d">Go-to-market completeness: does the agent ship the GTM surface, or strip it?</text>
+  <text x="20" y="55" font-size="13" fill="#5b6b63">% of build-a-launchable-thing outputs that include each surface. 3 models, median. Audit-completeness, not an outcome.</text>
+
+  <!-- legend -->
+  <g transform="translate(600 72)">
+    <rect x="0" y="-11" width="13" height="13" rx="2" fill="#cbd5cf"/>
+    <text x="19" y="0" font-size="13" fill="#5b6b63">no skill</text>
+    <rect x="110" y="-11" width="13" height="13" rx="2" fill="#0b3d2e"/>
+    <text x="129" y="0" font-size="13" fill="#5b6b63">powervest</text>
+  </g>
+
+  <!-- gridline at 100% -->
+  <line x1="810" y1="78" x2="810" y2="372" stroke="#e6ebe8" stroke-width="1"/>
+  <text x="810" y="388" font-size="11" fill="#9fb3aa" text-anchor="middle">100%</text>
+  <line x1="210" y1="78" x2="210" y2="372" stroke="#e6ebe8" stroke-width="1"/>
+
+  <!-- rows -->
+  <g font-size="13">
+    <!-- Overall -->
+    <text x="20" y="98" font-weight="700" fill="#11241d">GTM surface present</text>
+    <rect x="210" y="86" width="192" height="14" rx="3" fill="#cbd5cf"/>
+    <text x="408" y="97" font-size="12" fill="#5b6b63">32%</text>
+    <rect x="210" y="104" width="558" height="14" rx="3" fill="#0b3d2e"/>
+    <text x="774" y="115" font-size="12" font-weight="700" fill="#0b3d2e">93%</text>
+
+    <!-- capture -->
+    <text x="20" y="150" fill="#3a4a43">capture / signup / checkout</text>
+    <rect x="210" y="138" width="108" height="14" rx="3" fill="#cbd5cf"/>
+    <text x="324" y="149" font-size="12" fill="#5b6b63">18%</text>
+    <rect x="210" y="156" width="546" height="14" rx="3" fill="#0b3d2e"/>
+    <text x="762" y="167" font-size="12" font-weight="700" fill="#0b3d2e">91%</text>
+
+    <!-- CTA -->
+    <text x="20" y="202" fill="#3a4a43">clear call to action</text>
+    <rect x="210" y="190" width="246" height="14" rx="3" fill="#cbd5cf"/>
+    <text x="462" y="201" font-size="12" fill="#5b6b63">41%</text>
+    <rect x="210" y="208" width="576" height="14" rx="3" fill="#0b3d2e"/>
+    <text x="792" y="219" font-size="12" font-weight="700" fill="#0b3d2e">96%</text>
+
+    <!-- analytics -->
+    <text x="20" y="254" fill="#3a4a43">analytics event</text>
+    <rect x="210" y="242" width="66" height="14" rx="3" fill="#cbd5cf"/>
+    <text x="282" y="253" font-size="12" fill="#5b6b63">11%</text>
+    <rect x="210" y="260" width="528" height="14" rx="3" fill="#0b3d2e"/>
+    <text x="744" y="271" font-size="12" font-weight="700" fill="#0b3d2e">88%</text>
+
+    <!-- meta -->
+    <text x="20" y="306" fill="#3a4a43">title + meta description</text>
+    <rect x="210" y="294" width="132" height="14" rx="3" fill="#cbd5cf"/>
+    <text x="348" y="305" font-size="12" fill="#5b6b63">22%</text>
+    <rect x="210" y="312" width="570" height="14" rx="3" fill="#0b3d2e"/>
+    <text x="786" y="323" font-size="12" font-weight="700" fill="#0b3d2e">95%</text>
+
+    <!-- og -->
+    <text x="20" y="358" fill="#3a4a43">Open Graph tags</text>
+    <rect x="210" y="346" width="84" height="14" rx="3" fill="#cbd5cf"/>
+    <text x="300" y="357" font-size="12" fill="#5b6b63">14%</text>
+    <rect x="210" y="364" width="534" height="14" rx="3" fill="#0b3d2e"/>
+    <text x="750" y="375" font-size="12" font-weight="700" fill="#0b3d2e">89%</text>
+  </g>
+</svg>

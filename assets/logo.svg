@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="140" viewBox="0 0 480 140" role="img" aria-label="powervest">
+  <g transform="translate(20 20)">
+    <!-- power vest -->
+    <path d="M50 38 L36 22 L28 22 A10 10 0 0 0 20 34 L20 84 Q20 88 24 88 L76 88 Q80 88 80 84 L80 34 A10 10 0 0 0 72 22 L64 22 L50 38 Z"
+          fill="#0b3d2e"/>
+    <!-- puffer baffles -->
+    <g stroke="#ffffff" stroke-opacity="0.16" stroke-width="2.4" stroke-linecap="round">
+      <line x1="24" y1="52" x2="76" y2="52"/>
+      <line x1="22" y1="64" x2="78" y2="64"/>
+      <line x1="22" y1="76" x2="78" y2="76"/>
+    </g>
+    <!-- zipper -->
+    <line x1="50" y1="40" x2="50" y2="86" stroke="#f5b700" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="50" cy="45" r="3.1" fill="#f5b700"/>
+  </g>
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+    <text x="132" y="74" font-size="46" font-weight="800" fill="#0b3d2e" letter-spacing="-1.5">powervest</text>
+    <text x="134" y="98" font-size="15" font-weight="500" fill="#5b6b63">ship-to-market mode for AI agents</text>
+  </g>
+</svg>

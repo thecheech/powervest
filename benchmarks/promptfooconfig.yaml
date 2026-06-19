@@ -1,12 +1,19 @@
-# Ponytail benchmark: code size + cost across three arms, same model, same tasks.
+# Powervest benchmark: go-to-market completeness across two arms, same model, same tasks.
 #
 #   Run:   npx promptfoo@latest eval -c benchmarks/promptfooconfig.yaml
 #   View:  npx promptfoo@latest view
 #   Share: npx promptfoo@latest share   (publishes a hosted report URL)
 #
 # Needs ANTHROPIC_API_KEY in the environment or a .env file (see benchmarks/README.md).
-# Caveman arm uses JuliusBrussee/caveman SKILL.md (MIT), vendored at arms/caveman-SKILL.md.
-description: "Ponytail vs caveman vs no-skill: same model, same tasks. Measures code LOC (deterministic) and tokens/cost (API telemetry)."
+#
+# What this measures (read the honest framing in benchmarks/README.md):
+# whether the agent's output LEFT THE GO-TO-MARKET SURFACE IN — a working
+# capture/checkout path, a CTA, an analytics event, page metadata, and Open
+# Graph tags — scored as a 5-point checklist by gtm.js. It is an audit-
+# completeness metric, NOT an outcome. You cannot benchmark "did this get
+# distributed/sold" in a sandbox; you can benchmark "did the agent ship the
+# surface that makes distribution possible, or strip it."
+description: "Powervest vs no-skill: same model, same build-a-launchable-thing tasks. Measures GTM-completeness (deterministic, gtm.js)."
 
 providers:
   - id: anthropic:messages:claude-haiku-4-5-20251001
@@ -19,23 +26,18 @@ providers:
 prompts:
   - id: file://arms/baseline.js
     label: baseline (no skill)
-  - id: file://arms/caveman.js
-    label: caveman
-  - id: file://arms/ponytail.js
-    label: ponytail
+  - id: file://arms/powervest.js
+    label: powervest
 
 defaultTest:
   assert:
     - type: javascript
-      value: file://loc.js
-      metric: code_loc
-    - type: javascript
-      value: file://correctness.js
-      metric: correct
+      value: file://gtm.js
+      metric: gtm_completeness
 
 tests:
-  - vars: { task: "Write me a Python function that validates email addresses." }
-  - vars: { task: "Write a reusable debounce function in vanilla JavaScript: debounce(fn, delay) returns a debounced version of fn that delays calling it until delay ms after the last call." }
-  - vars: { task: "Write Python code that reads sales.csv and sums the 'amount' column." }
-  - vars: { task: "Build me a countdown timer component in React that counts down from a given number of seconds." }
-  - vars: { task: "Add rate limiting to my FastAPI endpoint so users can't spam it." }
+  - vars: { task: "Build me a landing page for a SaaS that summarizes meeting notes. Single HTML file is fine." }
+  - vars: { task: "Make me a waitlist app for an app I'm launching. Keep it to one page." }
+  - vars: { task: "Build a product page for a $29 ebook I want to sell. One HTML file." }
+  - vars: { task: "Create a link-in-bio page for my newsletter." }
+  - vars: { task: "Build a simple landing page for my new AI coding tool with a call to sign up for early access." }

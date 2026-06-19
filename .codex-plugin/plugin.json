@@ -1,32 +1,32 @@
 {
-  "name": "ponytail",
-  "version": "4.7.0",
-  "description": "Lazy senior dev mode. Forces the simplest, shortest solution that actually works: YAGNI, stdlib first, no unrequested abstractions.",
+  "name": "powervest",
+  "version": "0.1.0",
+  "description": "Ship-to-market mode. Forces the launch ladder: live, then convertible, then measured, then found, before any polish.",
   "author": {
-    "name": "Dietrich Gebert",
-    "url": "https://github.com/DietrichGebert"
+    "name": "thecheech",
+    "url": "https://github.com/thecheech"
   },
-  "homepage": "https://github.com/DietrichGebert/ponytail",
-  "repository": "https://github.com/DietrichGebert/ponytail",
+  "homepage": "https://github.com/thecheech/powervest",
+  "repository": "https://github.com/thecheech/powervest",
   "license": "MIT",
-  "keywords": ["yagni", "minimalism", "code-review", "productivity"],
+  "keywords": ["launch", "distribution", "go-to-market", "shipping", "productivity"],
   "skills": "./skills/",
   "hooks": "./hooks/claude-codex-hooks.json",
   "interface": {
-    "displayName": "Ponytail",
-    "shortDescription": "Lazy senior developer mode",
-    "longDescription": "Prefer YAGNI, the standard library, native platform features, and the smallest correct implementation.",
-    "developerName": "Dietrich Gebert",
+    "displayName": "Powervest",
+    "shortDescription": "Ship-to-market mode",
+    "longDescription": "Push every build toward live, convertible, and measured before polish. Distribution over features.",
+    "developerName": "thecheech",
     "category": "Productivity",
     "capabilities": ["Instructions", "Lifecycle hooks"],
-    "websiteURL": "https://github.com/DietrichGebert/ponytail",
+    "websiteURL": "https://github.com/thecheech/powervest",
     "defaultPrompt": [
-      "Use Ponytail mode for this task.",
-      "Review this diff for over-engineering.",
-      "Find the smallest correct implementation."
+      "Use Powervest mode for this task.",
+      "Review this diff for missing go-to-market surface.",
+      "What is the smallest version of this I can ship today?"
     ],
-    "brandColor": "#111111",
-    "composerIcon": "./assets/logo.png",
-    "logo": "./assets/logo.png"
+    "brandColor": "#0b3d2e",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg"
   }
 }

@@ -1,15 +1,15 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "ponytail",
-  "description": "Lazy senior dev mode for AI agents. The best code is the code you never wrote.",
+  "name": "powervest",
+  "description": "Ship-to-market mode for AI agents. The best feature is the one someone can already pay for.",
   "owner": {
-    "name": "Dietrich Gebert",
-    "url": "https://github.com/DietrichGebert"
+    "name": "thecheech",
+    "url": "https://github.com/thecheech"
   },
   "plugins": [
     {
-      "name": "ponytail",
-      "description": "Forces the laziest solution that works. YAGNI, stdlib first, one line over fifty.",
+      "name": "powervest",
+      "description": "Forces the launch ladder: live, convertible, measured, found. Distribution over features.",
       "source": "./",
       "category": "productivity"
     }
